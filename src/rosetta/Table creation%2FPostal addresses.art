@@ -1,4 +1,4 @@
-db: open.sqlite "addresses.db"
+db: connect.sqlite "addresses.db"
 
 query db {!sql
     CREATE TABLE address (
@@ -10,4 +10,4 @@ query db {!sql
     )
 }
 
-close db
+disconnect db
