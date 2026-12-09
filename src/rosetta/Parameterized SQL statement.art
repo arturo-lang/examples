@@ -27,7 +27,7 @@ findUser: function [name][
     }
 ]
 
-db: open.sqlite "users.db"
+db: connect.sqlite "users.db"
 
 createTable 
 
@@ -36,4 +36,4 @@ print ["added user with id:" addUser "JaneDoe" "jadoe@gmail.com" 14]
 
 print ["getting user with name: JohnDoe =>" findUser "JohnDoe"]
 
-close db
+disconnect db
