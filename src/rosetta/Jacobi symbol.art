@@ -20,11 +20,11 @@ jacobi: function [n,k][
     return result
 ]
 
-print ["" "k/n" "|"] ++ map to [:string] 1..20 'item -> pad.left item 2
+print ["" "k/n" "|"] ++ map to [:string] 1..20 'item -> pad item 2
 print repeat "=" 67
 loop range.step:2 1 21 'k [
     print [
         "" pad to :string k 3 "|" join.with:" " map to [:string] map 1..20 'n -> jacobi n k
-                                                                        'item -> pad.left item 2
+                                                                        'item -> pad item 2
     ]
 ]

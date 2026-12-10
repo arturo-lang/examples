@@ -6,6 +6,6 @@ catalan: function [n][
 loop 0..15 [i][
 	print [
 		pad.right to :string i 5 
-		pad.left to :string catalan i 20
+		pad to :string catalan i 20
 	]
 ]
