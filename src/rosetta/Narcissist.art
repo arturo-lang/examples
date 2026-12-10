@@ -1,1 +1,1 @@
-blk:[print (("blk:" ++ (as .code blk) ++ "do blk") = input "") ? -> "accept" -> "reject"]do blk
+blk:[print (("blk:" ++ (express blk) ++ "do blk") = input "") ? -> "accept" -> "reject"]do blk

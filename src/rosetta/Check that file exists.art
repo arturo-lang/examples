@@ -1,7 +1,7 @@
 checkIfExists: function [fpath][
-    (or? exists? fpath
-         exists? .directory fpath)? -> print [fpath "exists"]
-                                    -> print [fpath "doesn't exist"]
+    ; (for both files & directories)
+    (exists? fpath)? -> print [fpath "exists"]
+                     -> print [fpath "doesn't exist"]
 ]
  
 checkIfExists "input.txt"

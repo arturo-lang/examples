@@ -6,7 +6,7 @@ loop 1..max 'n [
 		a: (m ^ 2) - (n ^ 2)
 		b: 2*m*n
 		c: (m ^ 2) + (n ^ 2)
-		if? 1000 = a + b + c [
+		if 1000 = a + b + c [
 			print a * b * c
 			break
 		]

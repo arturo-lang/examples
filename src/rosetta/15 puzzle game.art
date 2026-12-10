@@ -22,15 +22,13 @@ getPlayerPosition: $[table :block][
 ;; This is the object that represents the game
 ;; 'table » The sample table to generate the game
 define :game [
-    table :block
-][
 
-    init: [
+    init: method [table :block][
         ; checks if 'table has 16 elements
-        ensure [16 = size this\table]
+        ensure [16 = size table]
 
         ;; The game's table itself
-        this\table: (shuffle this\table) ; creates a random game
+        this\table: shuffle table ; creates a random game
         ;; The current movement. When less, better is your punctuation
         this\movements: 0
         ;; The current 'playerPosition in table
@@ -40,8 +38,8 @@ define :game [
         this\running?: true
     ]
 
-    ;; A builtin print function that simplifies the use
-    print: [
+    ;; How the game looks like, when printed
+    string: method [][
         render {
             Movements: |this\movements|, Position: |this\playerPosition|
             *-----*-----*-----*-----*
@@ -54,12 +52,6 @@ define :game [
              |this\table\12| |this\table\13| |this\table\14| |this\table\15|
             *-----*-----*-----*-----*
         }
-    ]
-
-    ;; Compares the internal's 'table with another :block
-    compare: [
-        if this\table = that
-            -> return true
     ]
 
 ]
@@ -110,8 +102,8 @@ validMovement?: $[
 ][
     pos: game\playerPosition
     case movement [
-        'up     -> return (not? in? pos [0..3])
-        'down   -> return (not? in? pos [12..15])
+        'up     -> return (not? in? pos 0..3)
+        'down   -> return (not? in? pos 12..15)
         'left   -> return (not? in? pos [0 4 8 12])
         'right  -> return (not? in? pos [3 7 11 15])
         any     -> return false
@@ -203,15 +195,13 @@ runGame: $[sampleTable :block][
         if command = 'quit
             -> endGame "Exiting game..."
 
-        validInp: validInput? command
-        switch validInp [
-            validMov: validMovement? game command
-            (validMov)?
+        (validInput? command)? [
+            (validMovement? game command)?
                 -> movePlayer game command
                 -> printWrongMovement command
         ] -> printWrongInput command
 
-        if sampleTable = game
+        if sampleTable = game\table
             -> endGame "Congratulations! You won!"
         print ""
     ]

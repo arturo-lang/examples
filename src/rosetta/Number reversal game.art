@@ -1,4 +1,4 @@
-arr: 1..9
+arr: @1..9
 
 while [arr = sort arr]->
     arr: shuffle arr
