@@ -1,9 +1,9 @@
 getCurlVersion: function [][
-    if throws? [ 
-        call.external:'curl "curl_version" .expect: :string [] 
-    ][
-        "library not found"
-    ]
+    if throws? [ import.library "curl" ] ->
+        return "library not found"
+
+    curlVersion: foreign 'curl_version [] :string
+    curlVersion
 ]
 
 print ["curl version:" getCurlVersion]
