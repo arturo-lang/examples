@@ -1,13 +1,11 @@
 removeFileLines: function [filename, start, cnt][
-    previous: ø
-    ensure -> all? @[
-        exists? filename
-        previous: read.lines filename
-        start < size previous
-        (start + cnt) < size previous
-    ]
+    ensure [exists? filename]
+    previous: read.lines filename
 
-    final: previous\[0..start-1] ++ previous\[start+cnt..dec size previous]
+    before: start - 1
+    ensure [(size previous) >= before + cnt]
+
+    final: (take previous before) ++ drop.times: cnt + before previous
     (join.with:"\n" final) >> filename
 ]
 
