@@ -1,7 +1,4 @@
-x: 2
+x: "some string"
 xInfo: info.get 'x
 
-print [
-    "address of x:" xInfo\address 
-    "->" from.hex xInfo\address
-]
+print ["address of x:" xInfo\address]
