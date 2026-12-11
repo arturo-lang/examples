@@ -16,6 +16,7 @@ loop @[
     print [
         pad ~"|start|" 2 pad ~"|stop|" 7 pad ~"|increment|" 7
         pad "->" 9
-        if throws? -> @range.step: increment start stop
+        (throws? -> r: @range.step: increment start stop)?
             -> "Error"
+            -> r
     ]
