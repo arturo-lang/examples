@@ -9,6 +9,6 @@ err: try -> to :integer "not a number"
 print ["Caught:" err\kind]
 
 err: try -> to :integer "42"
-print ["No error:" null? err]
+print ["No error:" not? error? err]
 
 print ["Does dividing by zero throw?" throws? -> 1 / 0]
