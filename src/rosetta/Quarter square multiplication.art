@@ -1,0 +1,19 @@
+; by @Krenium
+
+lookup: [0]
+loop 0..254 'n [
+    'lookup ++ n + last lookup
+    'lookup ++ n + 1 + last lookup
+]
+
+qsm: function [a b][
+    lookup\[abs a + b] - lookup\[abs a - b]
+]
+
+rnd: $=> [random neg 255 255]
+
+do.times:10 [
+    a: rnd
+    b: rnd
+    print ~"|a| * |b| = |qsm a b|, |a * b|"
+]
