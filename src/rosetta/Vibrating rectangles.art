@@ -1,0 +1,15 @@
+; by @Krenium
+
+import 'raylib!
+
+colors: palette.analogous.size: 20 #blue
+w: 600
+h: 400
+
+scene.fps: 15 "Vibrating Rectangles" w h [
+    loop.with:'i colors 'c [
+        s: 10 * i + 1
+        box.stroke: c s s w-s*2 h-s*2
+    ]
+    rotate 'colors 1
+]

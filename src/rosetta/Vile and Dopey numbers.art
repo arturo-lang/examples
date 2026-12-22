@@ -1,0 +1,27 @@
+; by @Krenium & @RickBarretto
+
+vile?: $ [n][
+    n | digits.base:2
+      | reverse
+      | index 1
+      | even?
+]
+
+print [
+    "First 25 Vile numbers:"
+    select.first:25 1..∞ => [vile? &]
+    "\nFirst 25 Dopey numbers:"
+    select.first:25 1..∞ => [not? vile? &]
+]
+
+print "\n upto  Vile Dopey"
+limit: 2
+vileCount: 0
+dopeyCount: 0
+loop 1..1024 'n [
+    inc switch vile? n -> 'vileCount -> 'dopeyCount
+    if n = limit [
+        print map @[limit vileCount dopeyCount] => [pad to :string & 5]
+        'limit * 2
+    ]
+]
