@@ -1,0 +1,9 @@
+; by @Krenium
+
+s: [1 2 2 3 4 4 5]
+
+loop.with:'i s => [
+    curr: s\[i]
+    if and? [i > 0] [curr = prev] -> print i
+    prev: curr
+]

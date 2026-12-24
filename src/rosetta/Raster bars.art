@@ -1,0 +1,23 @@
+; by @Krenium
+
+import 'raylib!
+
+colors: palette.analogous.size:8 #blue
+w: 600      ; window width
+h: 450      ; window height
+step: 0.19  ; how closely bars cluster together
+minW: 14.0  ; minimum bar width
+maxW: 24.0  ; maximum bar width
+speed: 1.6  ; speed of oscillation
+
+scene "Raster Bars" w h [
+    background #black
+
+    loop.with:'i colors 'c [
+        barWidth: maxW - i * (maxW - minW) / dec size colors
+        x: (w / 2) - barWidth
+        xpos: x + x * sin (elapsed * speed) + i * step
+        box.across.gradient: @[#black c] xpos 0 barWidth + 1 h
+        box.across.gradient: @[c #black] xpos + barWidth - 2 0 barWidth + 2 h
+    ]
+]

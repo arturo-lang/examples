@@ -1,0 +1,14 @@
+; by @Krenium
+
+loop [3 2] 'len [
+    loop ["riOtjuoq" "wjtiOxtj" "akwercjoeiJ" "Weej" "Aek" "jjgja"] 'word [
+        res: select.first combine.by:len to [:char] word 'c ->
+            every? combine.by:2 to [:integer] c 'pair ->
+                prime? abs pair\0 - pair\1
+
+        print switch empty? res
+            -> "Not found."
+            -> join first res
+    ]
+    print ""
+]

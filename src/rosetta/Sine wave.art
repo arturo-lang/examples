@@ -1,0 +1,7 @@
+; by @Krenium
+
+import 'raylib!
+
+scene "Sine Wave" 600 450 .setup: [
+    play tone 440 5
+] []
